@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yeyyy</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <audio id="song" src="song.mp3" loop></audio>
+    <div class="wowww">
+      <h1>HBD SAYANGGG</h1>
+      
+      <p>Happy Birthday sayangg! wish you alllllllllll the best. semoga yang disemogakan selalu tersemogakan, aamiin. makasih ya udah mau berjuang sampai sekarang kamu menyentuh angka yang baru, aku bangga banget kamu bisa sampai sini. makasih juga ya sayang udah lahir di dunia ini, sungguh, kehadiran mu di sini membawa keberuntungan buat banyak orang! tetep jadi damien yang aku kenal yaaa?? jalan apapun yang kamu pilih, semoga itu pilihan terbaik kwmu yaa, dan pasti aku juga nemenin di setiap pilihan ituuu HWHWHWHWHWHW. lupain hal negatif yang pernah kamu lakuin di tahun lalu ya??? di tahun ini, aku yakin kamu pasti bisa lebih baik dari yang sekarang! mau gimanapun, aku tetep sayang kamuuuu. I LOVE YOU SAYANGGGGGG HBDDDDDDDDDDDD WOWOWOWOWOWOWOWOWOWWWWWW</p>
+    </div>
+    <script>
+const song = document.getElementById("song");
+
+song.currentTime = Number(localStorage.getItem("musicTime")) || 0;
+
+song.play().catch(() => {
+    document.addEventListener("click", () => {
+        song.play();
+    }, { once: true });
+});
+
+song.addEventListener("timeupdate", () => {
+    localStorage.setItem("musicTime", song.currentTime);
+});
+</script>
+  </body>
+</html>

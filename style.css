@@ -1,0 +1,396 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dce5f5, #e9eaff);
+    font-family: 'Nunito', sans-serif;
+    color: #344566;
+}
+
+/* =========================
+   HALAMAN 1
+========================= */
+
+.mobile {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 30px 22px;
+    background: #f8faff;
+    text-align: center;
+}
+
+.mobile .container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wow {
+    width: 100%;
+    max-width: 350px;
+    margin: 35px auto;
+    padding: 25px 15px;
+    background: #BEDEFF;
+    color: #344566;
+    border-radius: 45px;
+    box-shadow: 0 8px 22px #879cbd55;
+}
+
+.wow h2 {
+    font-size: 25px;
+    margin-bottom: 35px;
+}
+
+.wow img {
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    margin: auto;
+    border-radius: 25px;
+    box-shadow: 0 6px 15px #7185a855;
+}
+
+.wow p {
+    font-size: 17px;
+    margin-top: 30px;
+}
+
+.wow button {
+    margin-top: 25px;
+}
+
+/* =========================
+   TOMBOL
+========================= */
+
+button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #8faedb;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #718fbd;
+    transition: .2s;
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #718fbd;
+}
+
+/* =========================
+   HALAMAN GIFT
+========================= */
+
+main.container {
+    width: 100%;
+    max-width: 850px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 45px 25px;
+    background: #f8faff;
+    text-align: center;
+}
+
+.header {
+    margin: 25px 0 55px;
+}
+
+.header h1 {
+    color: #5879a8;
+    font-size: 30px;
+}
+
+.header p {
+    color: #8295b5;
+    font-size: 16px;
+}
+
+/* TIGA KARTU GIFT */
+
+.gifts {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 0;
+}
+
+.gift {
+    flex: 0 0 42%;
+    min-width: 0;
+    min-height: 260px;
+    padding: 20px 8px;
+    background: #eaf3ff;
+    border: 2px dashed #9bb6dd;
+    border-radius: 25px;
+    box-shadow: 0 8px 18px #8198ba44;
+    position: relative;
+}
+
+.gift:nth-child(1) {
+    transform: rotate(-8deg);
+    margin-right: -13%;
+    z-index: 1;
+}
+
+.gift:nth-child(2) {
+    transform: translateY(-12px) scale(1.05);
+    z-index: 3;
+    background: #dcecff;
+}
+
+.gift:nth-child(3) {
+    transform: rotate(8deg);
+    margin-left: -13%;
+    z-index: 2;
+}
+
+.gift img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    margin: 5px auto 20px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.gift img:active {
+    transform: scale(1.08);
+}
+
+.gift h3 {
+    font-size: 16px;
+    color: #506b94;
+}
+
+.gift p {
+    font-size: 13px;
+    color: #8b9fbd;
+}
+
+/* CASSETTE */
+
+#cassette.playing {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* BAGIAN BAWAH */
+
+.bottom {
+    margin-top: 100px;
+    padding-bottom: 30px;
+}
+
+.bottom p {
+    color: #7186a8;
+    font-size: 15px;
+}
+
+/* =========================
+   POPUP FOTO / LETTER
+========================= */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #1d2d4599;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Popup hanya menampilkan gambar */
+
+.popup-content {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#popupContent img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.close {
+    position: absolute;
+    top: -18px;
+    right: -8px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    background: #8faedb;
+    box-shadow: none;
+    font-size: 25px;
+}
+
+@media (max-width: 500px) {
+    main.container {
+        padding: 35px 15px;
+    }
+
+    .header {
+        margin-bottom: 45px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .gift {
+        min-height: 230px;
+        padding: 15px 6px;
+    }
+
+    .gift img {
+        height: 95px;
+    }
+
+    .gift h3 {
+        font-size: 14px;
+    }
+
+    .gift p {
+        font-size: 12px;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dce5f5, #e9eaff);
+    font-family: 'Nunito', sans-serif;
+    color: #344566;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px 15px;
+}
+
+/* BIRTHDAY CARD */
+
+.wowww {
+    width: 100%;
+    max-width: 550px;
+
+    background: #f8faff;
+    padding: 45px 35px;
+
+    border-radius: 35px;
+    border: 3px solid white;
+
+    box-shadow: 0 12px 35px #8198ba55;
+
+    text-align: center;
+
+    animation: appear 1s ease;
+}
+
+/* TITLE */
+
+.wowww h1 {
+    color: #5879a8;
+    font-size: 30px;
+    font-weight: 900;
+
+    margin-bottom: 30px;
+}
+
+/* LETTER */
+
+.wowww p {
+    color: #526786;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 500;
+
+    text-align: justify;
+}
+
+/* DECORATION */
+
+
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    .wowww {
+        padding: 35px 23px;
+        border-radius: 30px;
+    }
+
+    .wowww h1 {
+        font-size: 25px;
+    }
+
+    .wowww p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+}
+

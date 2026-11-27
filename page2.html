@@ -1,0 +1,115 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ily</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SATU AUDIO UNTUK KEDUA HALAMAN -->
+    <audio id="song" src="song.mp3" loop></audio>
+
+    <!-- PAGE 3: GIFTS -->
+    <main class="container" id="page3">
+        <div class="header">
+            <h1>Hwhwhhw</h1>
+            <p>For you!</p>
+        </div>
+
+        <div class="gifts">
+            <div class="gift">
+                <img src="photocard.jpg" alt="Photocard" onclick="openGift('photo')">
+                <h3>us!</h3>
+                <p>click to see</p>
+            </div>
+
+            <div class="gift">
+                <img src="letter.png" alt="Letter" onclick="openGift('letter')">
+                <h3>coba baca..</h3>
+                <p>read</p>
+            </div>
+
+            <div class="gift">
+                <img id="cassette" src="cassette.png" alt="Cassette" onclick="playSong()">
+                <h3>A Piece Of You</h3>
+                <p id="musicText">click to play</p>
+            </div>
+        </div>
+
+        <div class="bottom">
+            <p>HWHWHHWHW HAPPY B1RTHDAYYY</p>
+            <button onclick="nextPage()">Apa yaa isinyaa</button>
+        </div>
+    </main>
+
+    <!-- POPUP FOTO -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <button class="close" onclick="closeGift()">×</button>
+            <div id="popupContent"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: BIRTHDAY MESSAGE -->
+    <main class="wowww" id="page4" style="display:none;">
+        <h1>HBD SAYANGGG</h1>
+
+        <p>Happy Birthday sayangg! wish you alllllllllll the best. semoga yang disemogakan selalu tersemogakan, aamiin. makasih ya udah mau berjuang sampai sekarang kamu menyentuh angka yang baru, aku bangga banget kamu bisa sampai sini. makasih juga ya sayang udah lahir di dunia ini, sungguh, kehadiran mu di sini membawa keberuntungan buat banyak orang! tetep jadi damien yang aku kenal yaaa?? jalan apapun yang kamu pilih, semoga itu pilihan terbaik kwmu yaa, dan pasti aku juga nemenin di setiap pilihan ituuu HWHWHWHWHWHW. lupain hal negatif yang pernah kamu lakuin di tahun lalu ya??? di tahun ini, aku yakin kamu pasti bisa lebih baik dari yang sekarang! mau gimanapun, aku tetep sayang kamuuuu. I LOVE YOU SAYANGGGGGG HBDDDDDDDDDDDD WOWOWOWOWOWOWOWOWOWWWWWW</p>
+    </main>
+
+    <script>
+        const song = document.getElementById("song");
+        const cassette = document.getElementById("cassette");
+        const musicText = document.getElementById("musicText");
+
+        function playSong() {
+            if (song.paused) {
+                song.play().then(() => {
+                    cassette.classList.add("playing");
+                    musicText.innerText = "now playing";
+                }).catch(error => {
+                    console.log("Music error:", error);
+                });
+            } else {
+                song.pause();
+                cassette.classList.remove("playing");
+                musicText.innerText = "click to play";
+            }
+        }
+
+        function openGift(type) {
+            const popup = document.getElementById("popup");
+            const content = document.getElementById("popupContent");
+
+            const images = {
+                photo: "photocard.jpg",
+                letter: "letter.png"
+            };
+
+            content.innerHTML = `<img src="${images[type]}" alt="">`;
+            popup.style.display = "flex";
+        }
+
+        function closeGift() {
+            document.getElementById("popup").style.display = "none";
+        }
+
+        function nextPage() {
+            document.getElementById("page3").style.display = "none";
+            document.getElementById("page4").style.display = "block";
+            document.getElementById("popup").style.display = "none";
+        }
+
+        document.getElementById("popup").addEventListener("click", function(event) {
+            if (event.target === this) {
+                closeGift();
+            }
+        });
+    </script>
+
+</body>
+</html>
