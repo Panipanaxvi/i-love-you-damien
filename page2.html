@@ -22,19 +22,19 @@
 
         <div class="gifts">
             <div class="gift">
-                <img src="photocard.jpg" alt="Photocard" onclick="openGift('photo')">
+                <img src="Photocard.jpg" alt="Photocard" onclick="openGift('photo')">
                 <h3>us!</h3>
                 <p>click to see</p>
             </div>
 
             <div class="gift">
-                <img src="letter.png" alt="Letter" onclick="openGift('letter')">
+                <img src="Letter.png" alt="Letter" onclick="openGift('letter')">
                 <h3>coba baca..</h3>
                 <p>read</p>
             </div>
 
             <div class="gift">
-                <img id="cassette" src="cassette.png" alt="Cassette" onclick="playSong()">
+                <img id="cassette" src="Cassette.png" alt="Cassette" onclick="playSong()">
                 <h3>A Piece Of You</h3>
                 <p id="musicText">click to play</p>
             </div>
@@ -86,8 +86,8 @@
             const content = document.getElementById("popupContent");
 
             const images = {
-                photo: "photocard.jpg",
-                letter: "letter.png"
+                photo: "Photocard.jpg",
+                letter: "Letter.png"
             };
 
             content.innerHTML = `<img src="${images[type]}" alt="">`;
